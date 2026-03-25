@@ -1,0 +1,97 @@
+BD-8975
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+if changes then create pr to form-module-prem branch
+
+
+git checkout -b BD-8975-Form-Get-Daily-Submission-List-Implementation
+You can also do:
+SELECT * FROM public.daily_submission
+ORDER BY daily_submission_id ASC 
+
+psql -h 13.204.181.210 -U username -d dbname
+
+94)0|AlKK£^9MRW9]$%XgL35
+SELECT 
+    column_name, 
+    data_type, 
+    is_nullable, 
+    column_default 
+FROM 
+    information_schema.columns 
+WHERE 
+    table_name = 'daily_submission' 
+ORDER BY 
+    ordinal_position;
+git pull origin form-module-prem
+https://medianv.atlassian.net/browse/BD-8975
+
+get-daily-form-submission
+get-daily-form-submission.controller.ts =>
+get-daily-form-submission.module.ts =>
+get-daily-form-submission.service.ts =>
+
+SELECT * FROM public.daily_submission
+ORDER BY daily_submission_id ASC 
+
+
+SELECT 
+    column_name, 
+    data_type, 
+    is_nullable, 
+    column_default 
+FROM 
+    information_schema.columns 
+WHERE 
+    table_name = 'daily_submission' 
+ORDER BY 
+    ordinal_position;
+
+
+GetDailyFormSubmissionRequestDto =>get-Daily-Form-Submission-Request.dto.ts
+GetDailyFormSubmissionResponseDto =>get-Daily-Form-Submission-Response.dto.ts
+
+Developing a new endpoint to fetch all records from the daily_submission table. 
+This requires implementation (Module, Controller, Service) and DTOs for type safety and Swagger documentation.
+
+Files to Create:
+
+get-daily-form-submission.controller.ts
+
+get-daily-form-submission.service.ts
+
+get-daily-form-submission.module.ts
+
+get-Daily-Form-Submission-Request.dto.ts (Query params)
+
+get-Daily-Form-Submission-Response.dto.ts (Response schema)
+
+Acceptance Criteria:
+
+API returns all submissions from the DailySubmission entity.
+
+Response is mapped correctly using the ResponseDto.
+
+Endpoint is visible and testable in Swagger UI.
+
+Service uses TypeORM repository to fetch data.
+
+Definition of Ready (DoR):
+
+Database entity DailySubmission is already defined.
+
+Database schema contains data.
+
+API Route and Method (GET /daily-form-submission) .
+
+Definition of Done (DoD):
+
+Code builds without errors.
+
+Swagger documentation shows correct schema.
+
+API returns 200 OK with data in Postman/Swagger.
+
+

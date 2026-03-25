@@ -1,0 +1,51 @@
+simple breakdown of what these folders do, grouped by their "job" in the factory:
+1. The Builders (Creating & Changing)
+upsert-form: The master builder—creates new forms or edits old ones.
+
+copy-form: The photocopier—clones an existing form for other locations.
+
+rename-form-by-id: Simple tool to change a form's name.
+
+form-revision-history: The diary that records every change made to a form.
+
+2. The Organizers (Categorizing)
+add-tag & remove-tag: Stickers! Use these to label forms (e.g., "Medical," "Survey") to find them easily.
+
+form-archive-status-update: Like a filing cabinet—moves old forms out of the main list without deleting them.
+
+3. The Delivery Team (Sending to Users)
+send-form-request: Sends a specific form to one person.
+
+send-bulk-form-request: Sends a form to a whole group of people at once.
+
+get-expired-send-form-request: Finds forms that were sent but never filled out in time.
+
+4. The Data Catchers (Submissions)
+form-submission: Handles the moment a user clicks "Submit" and saves their answers.
+
+submission-list: Shows a list of everyone who has filled out your forms.
+
+marked-form-submission-as-spam-unspam: A filter to toss out junk entries.
+
+5. The Brains (Settings & Analytics)
+create-per-form-settings: Sets the rules for a specific form (like who gets the email alert).
+get-forms-performance: The report card—shows how many people are actually finishing the forms.
+get-request-funnel: Shows the journey (e.g., 100 sent $\rightarrow$ 50 opened $\rightarrow$ 10 submitted).
+
+Summary of the "Forms" Life Cycle till now : Upsert: Build the form.
+
+Copy: Multiply the form.
+
+Submission: Let people fill the form.
+
+Performance: See if people are actually using the form! (What we just looked at).
+
+Why is this different from "Performance"?
+Performance is a simple summary (Total Sent vs. Total Received).
+
+Funnel is a detailed story. It tells you where you are losing people.
+
+Example: If your "Delivered" count is high but your "Clicked" count is low, it means your text message is boring and people aren't opening it!
+
+Summary for a Beginner:
+This folder is the "Traffic Tracker." It doesn't just look at the start and the finish; it looks at every step in the middle to help the business understand how to make their forms better.

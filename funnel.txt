@@ -1,0 +1,279 @@
+'http://localhost:50001/api/forms/get-request-funnel?startDate=2026-03-05&endDate=2026-03-05' \
+
+{
+  "statusCode": 200,
+  "message": "Request funnel data fetched successfully",
+  "data": {
+    "totalCount": 56,
+    "funnelData": [
+      {
+        "form_status": "Scheduled",
+        "status_count": 21
+      },
+      {
+        "form_status": "Delivered",
+        "status_count": 3
+      },
+      {
+        "form_status": "Success",
+        "status_count": 13
+      },
+      {
+        "form_status": "Failed",
+        "status_count": 8
+      },
+      {
+        "form_status": "InProcess",
+        "status_count": 22
+      }
+    ],
+    "userRequestData": [
+      {
+        "count": 79,
+        "userName": "Ayush patel",
+        "userRequestEventCount": [
+          {
+            "form_status": "Scheduled",
+            "status_count": 34
+          },
+          {
+            "form_status": "InProcess",
+            "status_count": 21
+          },
+          {
+            "form_status": "Success",
+            "status_count": 13
+          },
+          {
+            "form_status": "Delivered",
+            "status_count": 3
+          },
+          {
+            "form_status": "Clicked",
+            "status_count": 0
+          },
+          {
+            "form_status": "Submitted",
+            "status_count": 0
+          },
+          {
+            "form_status": "Failed",
+            "status_count": 8
+          },
+          {
+            "form_status": "Expired",
+            "status_count": 0
+          }
+        ]
+      },
+      {
+        "count": 1,
+        "userName": "1",
+        "userRequestEventCount": [
+          {
+            "form_status": "Scheduled",
+            "status_count": 0
+          },
+          {
+            "form_status": "InProcess",
+            "status_count": 1
+          },
+          {
+            "form_status": "Success",
+            "status_count": 0
+          },
+          {
+            "form_status": "Delivered",
+            "status_count": 0
+          },
+          {
+            "form_status": "Clicked",
+            "status_count": 0
+          },
+          {
+            "form_status": "Submitted",
+            "status_count": 0
+          },
+          {
+            "form_status": "Failed",
+            "status_count": 0
+          },
+          {
+            "form_status": "Expired",
+            "status_count": 0
+          }
+        ]
+      }
+    ]
+  }
+}
+{
+  "page": 1,
+  "perPage": 10,
+ 
+  "requestFilter": {
+
+    "status": [
+      "Failed",
+      "Success","Delivered"
+    ],
+    "startDate": "2026-01-10",
+    "endDate": "2026-03-05",
+  }
+}
+
+
+  'http://localhost:50001/api/forms/get-request-funnel?startDate=2026-03-05&endDate=2026-03-05' \
+
+{
+  "statusCode": 200,
+  "message": "Request funnel data fetched successfully",
+  "data": {
+    "totalCount": 56,
+    "funnelData": [
+      {
+        "form_status": "Scheduled",
+        "status_count": 21
+      },
+      {
+        "form_status": "Delivered",
+        "status_count": 3
+      },
+      {
+        "form_status": "Success",
+        "status_count": 13
+      },
+      {
+        "form_status": "Failed",
+        "status_count": 8
+      },
+      {
+        "form_status": "InProcess",
+        "status_count": 22
+      }
+    ],
+    "userRequestData": [
+      {
+        "count": 79,
+        "userName": "Ayush patel",
+        "userRequestEventCount": [
+          {
+            "form_status": "Scheduled",
+            "status_count": 34
+          },
+          {
+            "form_status": "InProcess",
+            "status_count": 21
+          },
+          {
+            "form_status": "Success",
+            "status_count": 13
+          },
+          {
+            "form_status": "Delivered",
+            "status_count": 3
+          },
+          {
+            "form_status": "Clicked",
+            "status_count": 0
+          },
+          {
+            "form_status": "Submitted",
+            "status_count": 0
+          },
+          {
+            "form_status": "Failed",
+            "status_count": 8
+          },
+          {
+            "form_status": "Expired",
+            "status_count": 0
+          }
+        ]
+      },
+      {
+        "count": 1,
+        "userName": "1",
+        "userRequestEventCount": [
+          {
+            "form_status": "Scheduled",
+            "status_count": 0
+          },
+          {
+            "form_status": "InProcess",
+            "status_count": 1
+          },
+          {
+            "form_status": "Success",
+            "status_count": 0
+          },
+          {
+            "form_status": "Delivered",
+            "status_count": 0
+          },
+          {
+            "form_status": "Clicked",
+            "status_count": 0
+          },
+          {
+            "form_status": "Submitted",
+            "status_count": 0
+          },
+          {
+            "form_status": "Failed",
+            "status_count": 0
+          },
+          {
+            "form_status": "Expired",
+            "status_count": 0
+          }
+        ]
+      }
+    ]
+  }
+}
+
+
+savedData FormRequest {
+  formRequestId: 33,
+  formInfo: 1,
+  formMessage: 'please fill the form ...',
+  formStatus: 'Scheduled',
+  scheduledTime: '2026-03-05T09:37:36Z',
+  formRequestType: 'Bulk',
+  expiredTimeLimit: null,
+  patientId: 13,
+  patientName: 'gauree bidwai',
+  patientPhoneNumber: '+13659095427',
+  patientEmailAddress: 'testG@gmail.com',
+  tags: [ 'new' ],
+  smsNumberLogId: null,
+  isActive: true,
+  isDeleted: false,
+  createdBy: 'Ayush patel',
+  createdAt: 2026-03-05T09:37:36.084Z,
+  updatedBy: 'Ayush patel',
+  updatedAt: 2026-03-05T09:37:36.084Z
+}
+dbName loc_cl001lc006 timeZone Asia/Kolkata userFullName Ayush patel
+savedData FormRequest {
+  formRequestId: 34,
+  formInfo: 1,
+  formMessage: 'please fill the form ...',
+  formStatus: 'Scheduled',
+  scheduledTime: '2026-03-26T10:00:00Z',
+  formRequestType: 'Bulk',
+  expiredTimeLimit: null,
+  patientId: 13,
+  patientName: 'gauree bidwai',
+  patientPhoneNumber: '+13659095427',
+  patientEmailAddress: 'testG@gmail.com',
+  tags: [ 'new' ],
+  smsNumberLogId: null,
+  isActive: true,
+  isDeleted: false,
+  createdBy: 'Ayush patel',
+  createdAt: 2026-03-05T09:40:03.251Z,
+  updatedBy: 'Ayush patel',
+  updatedAt: 2026-03-05T09:40:03.251Z
+}

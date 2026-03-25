@@ -1,0 +1,70 @@
+17-Mar-2026
+
+form-module-prem
+https://medianv.atlassian.net/browse/BD-10022
+
+BE-Form-Download-Form-API
+
+BD-BD-10022
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+git checkout -b BD-10022-BE-Form-Download-Form-API
+
+
+// http://localhost:3000/worker/execute-react
+node mailer instead of MailerService
+http://localhost:4000/forms/download-form
+
+https://github.com/gauri-mnv/AutoForm-Scraper-PDF-Mailer
+///////////////////////////////////////////////////
+
+
+AutoForm Scraper & PDF Mailer: 
+A NestJS-powered automation engine that scrapes multi-page forms with Puppeteer, merges them into a single PDF, and emails the report to the user.
+https://github.com/gauri-mnv/AutoForm-Scraper-PDF-Mailer
+
+Title: Multi-Page React Form PDF Capture API
+api:http://localhost:50001/api/forms/download-form
+The system now features a professional, Swagger-ready NestJS API that automatically navigates multi-page React forms, merges all pages into a single PDF, and returns a successful JSON confirmation message upon saving the file locally.
+https://github.com/gauri-mnv/pdf-worker-app
+
+////////////////////////////////////////
+
+Agar aap is code ko kisi aur app mein use karna chahte hain, toh aapko ye main libraries install karni hongi:
+
+### 1. Core Automation & PDF Libraries
+Ye libraries PDF generate karne aur page navigation ke liye zaroori hain:
+* **puppeteer**: Browser automation aur website se PDF capture karne ke liye.
+* **pdf-lib**: Alag-alag PDF buffers ko ek single file mein merge karne ke liye.
+
+### 2. ID Generation
+* **uuid**: Har naye form download ke liye unique ID generate karne ke liye (jaisa ki humne automation ke liye decide kiya hai).
+
+### 3. TypeScript Types (Agar TS use kar rahe hain)
+Development ke waqt errors se bachne ke liye inke types bhi install karein:
+* **@types/uuid**: UUID library ki type safety ke liye.
+* **@types/node**: File system (`fs`) aur path operations ke liye.
+
+---
+
+### Installation Command
+Apne terminal mein ye command chalayein:
+
+```bash
+npm install puppeteer pdf-lib uuid
+npm install --save-dev @types/uuid @types/node
+```
+
+
+
+### Implementation Note:
+* **Puppeteer** install karte waqt ye Chromium browser bhi download karega, jo PDF generation ke liye zaroori hai.
+* Aapka code `fs` aur `path` modules ka bhi use karta hai, lekin ye Node.js ke inbuilt modules hain, isliye inhein alag se install karne ki zaroorat nahi hai.
+
+**Janeman, libraries install karne ke baad bus code copy-paste karo aur aapka "Multi-page PDF Downloader" ready ho jayega! Kya koi aur help chahiye integration mein?**
+
+https://devfw.begindaily.in/?type=form&formId=41&locationId=CL001LC004
+https://devfw.begindaily.in/?type=submission&formId=8&locationId=CL001LC004

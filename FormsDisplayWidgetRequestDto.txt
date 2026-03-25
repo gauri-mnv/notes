@@ -1,0 +1,328 @@
+form_module_setting
+form_info
+form_request
+form_log
+form_submission
+
+SELECT 
+    fr.form_request_id, 
+    fr.form_info_id, 
+    fr.form_status, 
+    fr.scheduled_time
+FROM public.form_request fr
+LEFT JOIN public.form_submission fs 
+  ON NULLIF(fs.request_id, '')::INT = fr.form_request_id
+WHERE (fs.request_id IS NULL OR fs.request_id = '')
+  AND fr.form_status != 'Failed'                    
+ORDER BY fr.scheduled_time DESC;
+
+
+
+SELECT fr.form_request_id, fr.form_info_id, fr.scheduled_time, fr.form_status
+FROM form_request fr
+LEFT JOIN form_submission fs 
+  ON NULLIF(fs.request_id, '')::INT = fr.form_request_id
+WHERE (fs.request_id IS NULL OR fs.request_id = '')
+  AND fr.form_status != 'Failed'                  
+  AND fr.scheduled_time BETWEEN '2026-01-15 00:00:00' AND '2026-02-23 23:59:59';
+
+SELECT COUNT(fr.form_request_id) AS pending_forms_count
+FROM public.form_request fr
+LEFT JOIN public.form_submission fs
+    ON fs.request_id = fr.form_request_id::text
+WHERE fs.request_id IS NULL;
+
+SELECT COUNT(fr.form_request_id) AS pending_forms_count
+FROM public.form_request fr
+LEFT JOIN public.form_submission fs 
+  ON NULLIF(fs.request_id, '')::INT = fr.form_request_id
+WHERE (fs.request_id IS NULL OR fs.request_id = '') 
+  AND fr.form_status != 'Failed'
+AND fr.scheduled_time BETWEEN '2026-01-15 00:00:00' AND '2026-02-23 23:59:59';
+
+
+  SELECT 
+    fr.form_request_id, 
+    fr.form_info_id, 
+    fr.scheduled_time, 
+    fr.form_status
+FROM public.form_request fr
+LEFT JOIN public.form_submission fs 
+  ON NULLIF(fs.request_id, '')::INT = fr.form_request_id
+WHERE (fs.request_id IS NULL OR fs.request_id = '')
+  AND fr.form_status != 'Failed'                    
+  AND fr.scheduled_time BETWEEN '2026-01-15 00:00:00' AND '2026-02-23 23:59:59'; 
+{
+  "page": 1,
+  "perPage": 10,
+  "search": "",
+  "sortValue": "ASC",
+  "sortKey": "created_at",
+  "requestFilter": {
+   
+    "startDate": "2026-01-19",
+    "endDate": "2026-02-09",
+  real 
+  }
+}
+
+
+FormsDisplayWidgetRequestDto 
+startDate: string;
+endDate: string;
+
+FormWidgetDataDto 
+  currCount: number;
+  prevCount: number;
+  growth: number;
+
+FormDisplayWidgetResponse 
+
+  totalFormsSent?: FormWidgetDataDto;
+  formRequestSent?: FormWidgetDataDto;
+  formSubmitted?: FormWidgetDataDto;
+  pendingForms?: FormWidgetDataDto;
+
+
+ private async getPendingFormsCount(
+    startDate: string,
+    endDate: string,
+  ): Promise<number> {
+    try {
+      return this.formRequestRepo
+        .createQueryBuilder('fr')
+        .leftJoin(
+          'form_submission',
+          'fs',
+          "NULLIF(fs.request_id, '')::INT = fr.form_request_id",
+        )
+        .where("(fs.request_id IS NULL OR fs.request_id = '')" )
+        .andWhere('fr.form_status != :failedStatus', {
+          failedStatus: 'Failed',
+        })
+        .andWhere('fr.scheduled_time BETWEEN :start AND :end', {
+          start: `${startDate} 00:00:00`,
+          end: `${endDate} 23:59:59`,
+        })
+        .getCount();
+    } catch (error) {
+      throw new Error(`Failed to pending forms count: ${error.message}`);
+    }
+  }
+  
+{
+  "statusCode": 200,
+  "message": "Form data fetch Succesfully",
+  "data": {
+    "form_data": "[{\"frm_daily_id\":\"bQPR\",\"frm_daily_name\":\"HeadingText\",\"frm_daily_type\":\"text\",\"frm_daily_component\":\"HeadingText\",\"frm_daily_label\":\"\",\"frm_daily_isMultiple\":false,\"frm_daily_required\":false,\"frm_daily_option\":[{\"value\":\"Enter Option 1\",\"placeholder\":\"Enter Option 1\"},{\"value\":\"Enter Option 2\",\"placeholder\":\"Enter Option 2\"},{\"value\":\"Enter Option 3\",\"placeholder\":\"Enter Option 3\"},{\"value\":\"Enter Option 4\",\"placeholder\":\"Enter Option 4\"}],\"frm_daily_validateType\":{\"isValidate\":false,\"rule\":{\"minLength\":0,\"isAlphabetic\":false,\"isAlphanumeric\":false,\"isEmail\":false,\"isNumeric\":false,\"message\":\"{LABEL} selection is required!\"}},\"frm_daily_placeholder\":\"\",\"frm_daily_isChLimit\":false,\"frm_daily_chLimit\":{\"minLength\":2,\"maxLength\":50},\"frm_daily_timeFormat\":\"24-Hour\",\"frm_daily_dateFormat\":\"MMM DD, YYYY\",\"frm_daily_rows\":\"\",\"frm_daily_range\":\"\",\"frm_daily_shrink\":12,\"frm_daily_parentIdx\":0,\"frm_daily_childIdx\":0,\"frm_daily_selectecombo\":\"Text\",\"frm_daily_fileType\":[],\"frm_daily_filelimit\":1,\"frm_daily_hedingSize\":\"default\",\"frm_daily_hedingAlignment\":\"left\"},{\"frm_daily_id\":\"BTNb\",\"frm_daily_name\":\"LongText\",\"frm_daily_type\":\"textarea\",\"frm_daily_component\":\"LongText\",\"frm_daily_label\":\"Long Text\",\"frm_daily_isMultiple\":false,\"frm_daily_required\":false,\"frm_daily_option\":[{\"value\":\"Enter Option 1\",\"placeholder\":\"Enter Option 1\"},{\"value\":\"Enter Option 2\",\"placeholder\":\"Enter Option 2\"},{\"value\":\"Enter Option 3\",\"placeholder\":\"Enter Option 3\"},{\"value\":\"Enter Option 4\",\"placeholder\":\"Enter Option 4\"}],\"frm_daily_validateType\":{\"isValidate\":false,\"rule\":{\"minLength\":0,\"isAlphabetic\":false,\"isAlphanumeric\":false,\"isEmail\":false,\"isNumeric\":false,\"message\":\"{LABEL} selection is required!\"}},\"frm_daily_placeholder\":\"Enter Your Text Here\",\"frm_daily_isChLimit\":false,\"frm_daily_chLimit\":{\"minLength\":2,\"maxLength\":50},\"frm_daily_timeFormat\":\"24-Hour\",\"frm_daily_dateFormat\":\"MMM DD, YYYY\",\"frm_daily_rows\":\"2\",\"frm_daily_range\":\"600\",\"frm_daily_shrink\":12,\"frm_daily_parentIdx\":1,\"frm_daily_childIdx\":0,\"frm_daily_selectecombo\":\"Text\",\"frm_daily_fileType\":[],\"frm_daily_filelimit\":1,\"frm_daily_hedingSize\":\"default\",\"frm_daily_hedingAlignment\":\"left\"}]",
+    "form_name": "Patient Intake Form",
+    "location_name": "Mumbai Clinic"
+  }
+}
+
+{
+  "page": 1,
+  "perPage": 10,
+  "formFilter": {
+    "startDate": "2026-02-07",
+    "endDate": "2026-02-23",
+    "submissionStartDate": "2026-02-05",
+    "submissionEndDate": "2026-02-25",
+    "tags": [
+      "a1b2c3d4"
+    ],
+    "status": [
+      "active"
+    ]
+  },
+  "sortKey": "createdAt",
+  "sortValue": "DESC",
+  "search": "Registration Form"
+}
+
+
+
+{
+  "page": 1,
+  "perPage": 10,
+  "search": "",
+  "sortValue": "ASC",
+  "sortKey": "created_at",
+  "requestFilter": {
+    "tag_name": [
+      "urgent",
+      "follow-up"
+    ],
+    "staff": [
+      "staff1",
+      "staff2"
+    ],
+    "status": [
+      "Pending",
+      "Completed"
+    ],
+    "startDate": "2026-01-15",
+    "endDate": "2026-02-23",
+    "scheduleStartDate": "2026-01-15",
+    "scheduleEndDate": "2026-02-23"
+  }
+}
+
+
+2026-02-07 07:30:28.121168+00
+
+2026-02-23 11:47:33.07837+00
+
+
+{
+  "statusCode": 200,
+  "message": "Form fetched successfully",
+  "data": {
+    "count": 22,
+    "data": [
+      {
+        "form_request_id": 1,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": "2026-02-24T06:04:48.000Z",
+        "created_at": "2026-02-24T06:04:49.011Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 2,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": "2026-02-24T06:09:50.000Z",
+        "created_at": "2026-02-24T06:09:50.754Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 3,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": "2026-02-24T06:53:54.000Z",
+        "created_at": "2026-02-24T06:53:54.979Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 4,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": "2026-02-24T07:01:38.000Z",
+        "created_at": "2026-02-24T07:01:38.563Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 5,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": "2026-02-24T07:03:23.000Z",
+        "created_at": "2026-02-24T07:03:23.730Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 6,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": "2026-02-24T07:04:21.000Z",
+        "created_at": "2026-02-24T07:04:22.038Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 7,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": "2026-02-24T07:05:43.000Z",
+        "created_at": "2026-02-24T07:05:43.402Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 8,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": null,
+        "created_at": "2026-02-24T07:09:11.348Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 9,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": null,
+        "created_at": "2026-02-24T07:09:48.651Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      },
+      {
+        "form_request_id": 10,
+        "patient_name": "first patient",
+        "tag_name": [],
+        "staff": "darji prem",
+        "form_name": [
+          "Patient Intakes Form updated"
+        ],
+        "scheduled_time": null,
+        "created_at": "2026-02-24T08:21:35.461Z",
+        "patient_phone_number": "+13659095427",
+        "patient_email_address": "premdrji@medianv.com"
+      }
+    ],
+    "staffCount": [
+      {
+        "id": "darji prem",
+        "name": "darji prem",
+        "count": 22
+      }
+    ],
+    "tagsCount": []
+  },
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "totalCount": 22
+  }
+}

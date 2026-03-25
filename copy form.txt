@@ -1,0 +1,175 @@
+copy form
+
+Think of these two lines as a **"GPS and Map"** setup. 
+They help the code find exactly where the "Forms" data is stored in a large, complex application.
+
+
+
+### Line 1: `const allSVC ... = AssetsService.getAllSvcNames();`
+
+* **What it does:** It asks the `AssetsService` for a master list of all the different "services" (folders or modules) in the entire system.
+* **In plain English:** Imagine you are in a giant library. This line gets you a **directory** of every section in the library (e.g., Fiction, Science, History, Biography).
+* **Why it's needed:** Instead of guessing the names of the services, the code gets the official list to ensure it doesn't make a typo later.
+
+### Line 2: `const featureList ... = AssetsService.getAllFeature(allSVC?.FORMS);`
+
+* **What it does:** It takes the "FORMS" name from that master list and asks for all the specific "features" or "tables" inside that one specific section.
+* **In plain English:** Now that you know where the "Fiction" section is, this line gets you the **list of every shelf** inside that section (e.g., Mystery, Sci-Fi, Romance).
+* **The result:** In your code, this `featureList` specifically contains `FormInfo`, which is the exact "shelf" where your form data lives.
+
+---
+
+### Why is it written this way?
+
+Instead of just typing `"Forms"`, the code uses these functions to stay **organized**. If a developer decides to rename the "Forms" section to "User-Forms" in the future, they only have to change it in one central place, and these two lines will automatically get the new name without breaking.
+
+**Since you are about to test the code, would you like to know how to use `console.log(featureList)` to see exactly what "shelves" are available in your environment?**
+
+{
+  "form_info_ids": [
+    {
+      "form_info_id": "1",
+      "locationId": "CL001LC001"
+    },
+    {
+      "form_info_id": "2",
+      "locationId": "CL001LC003"
+    }
+  ],
+  "form_request_id": "1",
+  "form_submission_id": "1",
+  "locationId": "CL001LC003"
+}
+
+{formId: 1, locationId: ["CL001LC003"]}
+formId
+: 
+1
+locationId
+: 
+["CL001LC003"]
+0
+: 
+"CL001LC003"
+
+{data: [], statusCode: 500, message: "Failed to copy form",…}
+data
+: 
+[]
+errors
+: 
+"Cannot read properties of undefined (reading 'FormInfo')"
+message
+: 
+"Failed to copy form"
+statusCode
+: 
+500
+
+
+{
+    "data": [],
+    "statusCode": 500,
+    "message": "Failed to copy form",
+    "errors": "Cannot read properties of undefined (reading 'FormInfo')"
+}
+
+
+{
+    "statusCode": 200,
+    "message": "Form fetched successfully",
+    "data": {
+        "forms_data": [
+            {
+                "form_name": "Patient Intake Form",
+                "form_info_id": 1,
+                "is_active": true,
+                "submission": 0,
+                "last_submission": null,
+                "created_at": "2026-02-26T06:00:58.485Z",
+                "updated_at": "2026-02-26T06:16:55.361Z",
+                "tags": [
+                    {
+                        "tagId": 1,
+                        "tagName": "prem tag"
+                    },
+                    {
+                        "tagId": 2,
+                        "tagName": "Vishnu"
+                    }
+                ]
+            }
+        ],
+        "tags_count": [
+            {
+                "id": "1",
+                "tag": "prem tag",
+                "count": 1
+            },
+            {
+                "id": "2",
+                "tag": "Vishnu",
+                "count": 1
+            }
+        ],
+        "active_status_count": [
+            {
+                "type": "active",
+                "count": 1
+            }
+        ]
+    },
+    "meta": {
+        "page": 1,
+        "limit": 20,
+        "totalCount": 1
+    }
+}
+
+{CL001LC006,CL001LC005,CL001LC004,CL001LC003,CL001LC002,CL001LC001,CL001LC007,CL001LC008}
+dbName loc_cl001lc003
+formId, locationId 1 [ 'CL001LC003' ]
+entities {
+  FormInfo: Repository {
+    target: 'FormInfo',
+    manager: EntityManager {
+      '@instanceof': Symbol(EntityManager),
+      repositories: [Map],
+      treeRepositories: [],
+      plainObjectToEntityTransformer: PlainObjectToNewEntityTransformer {},
+      connection: [DataSource]
+    },
+    queryRunner: undefined
+  }
+} 
+ featureList.FormInfo <ref *1> Repository {
+  target: 'FormInfo',
+  manager: <ref *2> EntityManager {
+    '@instanceof': Symbol(EntityManager),
+    repositories: Map(1) { 'FormInfo' => [Circular *1] },
+    treeRepositories: [],
+    plainObjectToEntityTransformer: PlainObjectToNewEntityTransformer {},
+    connection: DataSource {
+      '@instanceof': Symbol(DataSource),
+      migrations: [],
+      subscribers: [],
+      entityMetadatas: [Array],
+      entityMetadatasMap: [Map],
+      name: 'default',
+      options: [Object],
+      logger: [AdvancedConsoleLogger],
+      driver: [PostgresDriver],
+      manager: [Circular *2],
+      namingStrategy: [DefaultNamingStrategy],
+      metadataTableName: 'typeorm_metadata',
+      queryResultCache: undefined,
+      relationLoader: [RelationLoader],
+      relationIdLoader: [RelationIdLoader],
+      isInitialized: true
+    }
+  },
+  queryRunner: undefined
+}
+^Chttps://example.com/mnvform/abc123
+<div id="633cb50b" data-form-name="frm-daily-form"></div>
+<script src="https://example.com/form.js" defer></script>

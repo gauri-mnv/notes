@@ -1,0 +1,328 @@
+ BD-8977-Form-Execute-Test-Cases-For-Send-Form-Request
+BD-8977
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+if changes then create pr to form-module-prem branch
+
+
+git checkout -b BD-8977-Form-Execute-Test-Cases-For-Send-Form-Request
+
+
+https://dev-cp.begindaily.in/=>server closed 
+
+shift to local
+
+ entities: ['FormInfo', 'FormRequest', 'Tag'],
+ 
+ dbName loc_cl001lc006 timeZone Asia/Kolkata userFullName Ayush patel
+ 
+'http://localhost:50001/api/patient/create-patient-by-form
+{
+  "name": "Gauri Bidwai",
+  "patient_email_address": "gauri.bidwai@example.com",
+  "patient_phone_number": "9876543218"
+}
+https://docs.google.com/document/d/1QBI7eaL9FSi8k_3yapVaIACT9SaJYOBi4OkrV22Chp4/edit?usp=sharing
+http://localhost:50001/api/patient
+{
+  "id": 7,
+  "patientName": "Gauri",
+  "firstName": "A",
+  "lastName": "Bidwai",
+  "preferredName": "Gabi",
+  "email": "gauri.bidwai@example.com",
+  "birthDate": "1995-10-15",
+  "gender": "F",
+  "mobileNumber": "9876543218",
+  "sourceType": "Referral"
+}
+
+{
+  "statusCode": 200,
+  "message": "Patient Updated Successfully",
+  "data": {
+    "patientId": 7
+  }
+}
+3659095427
+
+{
+  "name": "nahiHaikoi2",
+  "email": "hai.hi.nahi.koi2@gmail.com",
+  "phone": "3659095407",
+  "message": "Hii {NahiHai2}  {Clinic}  {form link} ",
+  "schedulNow": false,
+  "formId": "1",
+  "patientId": ""
+
+}
+
+payload 
+forms/send-bulk-form-request
+
+{
+  "patientDetail": [
+    {
+      "name": "Rishika",
+      "patient_email_address": "test@gmail.com",
+      "patient_phone_number": "3659095427"
+    }
+  ],
+  "form_message": "please fill the form ....",
+  "schedule_now": true,
+  "scheduled_at": "2026-03-24",
+  "form_info_id": "1",
+  "scheduled_time": "6:30 AM"
+}
+
+/forms/send-form-request
+{
+  "formId": "465aed08",
+  "email": "premdarji@medianv.com",
+  "message": " {Patient name}  {Clinic name}  {form link} ",
+  "name": "Armstrong  Nil",
+  "phone": "7878585577",
+  "schedulNow": false,
+  "patientId": "576e14e3",
+  "scheduledAt": "2026-03-24",
+  "scheduledTime": "6:30 AM"
+}
+
+SELECT * FROM public.form_request
+ORDER BY form_request_id ASC 
+
+SELECT * FROM public.form_request where form_status='Scheduled'
+
+SELECT * FROM public.form_request where form_status='Failed'
+SELECT * FROM public.form_request where form_status='Failed'
+
+{
+
+  "formId": "1",
+
+  "email": "premdarji@medianv.com",
+
+  "message": " {Patient name}  {Clinic name}  {form link} ",
+
+  "name": "Armstrong  Nil",
+
+  "phone": "7878585577",
+
+  "schedulNow": false,
+
+  "patientId": "1",
+
+  "scheduledAt": "2026-03-27",
+
+  "scheduledTime": "2:30 AM"
+
+}
+
+{
+
+  "formId": "1",
+
+  "email": "gauri@medianv.com",
+
+  "message": " {Patient name}  {Clinic name}  {form link} ",
+
+  "name": "Gayatri",
+
+  "phone": "7878585588",
+
+  "schedulNow": true,
+
+  "patientId": "1",
+
+  "scheduledAt": "2026-03-05",
+
+  "scheduledTime": "2:30 AM"
+
+}
+ scheduledTime: sendFormRequestDto?.schedulNow
+  ? dayjs().utc().format() // Agar true hai, toh abhi ka (current) time le lo
+  : sendFormRequestDto?.scheduledAt, // Agar false hai, toh payload wala time lo
+ 
+ FieldschedulNow: trueschedulNow: falseSaved TimeCurrent Time (Jab API hit hui)Payload Time (Jo aapne 2:30 AM diya)Logic Useddayjs().utc()appendHoursToDateFunctionResultDatabase mein abhi ka waqt dikhega.Database mein future ka scheduled waqt dikhega.
+ 
+ 
+ {
+  "page": 1,
+  "perPage": 10,
+  "formFilter": {
+    "startDate": "2026-01-05",
+    "endDate": "2026-03-25",
+    "submissionStartDate": "2026-01-05",
+    "submissionEndDate": "2026-03-25",
+    "tags": [
+  
+    ],
+    "status": [
+      "active"
+    ]
+  },
+  "sortKey": "createdAt",
+  "sortValue": "DESC",
+  "search": "Registration Form"
+}
+
+
+//////////////////////////////////
+
+
+ {
+  "page": 1,
+  "perPage": 10,
+  "formFilter": {
+    "startDate": "2026-01-05",
+    "endDate": "2026-03-25",
+    "submissionStartDate": "",
+    "submissionEndDate": "",
+    "tags": [
+  
+    ],
+    "status": [
+      "active"
+    ]
+  },
+  "sortKey": "createdAt",
+  "sortValue": "DESC",
+  "search": ""
+}
+
+
+{
+  "page": 1,
+  "perPage": 10,
+  "search": "John Doe",
+  "sortValue": "ASC",
+  "sortKey": "created_at",
+  "requestFilter": {
+    "tag_name": [
+      "urgent",
+      "follow-up"
+    ],
+    "staff": [
+      "staff1",
+      "staff2"
+    ],
+    "status": [
+      "Pending",
+      "Completed"
+    ],
+    "startDate": "2025-01-10",
+    "endDate": "2025-02-01",
+    "scheduleStartDate": "2025-01-15",
+    "scheduleEndDate": "2025-02-05"
+  }
+}
+
+{
+  "page": 1,
+  "perPage": 10,
+  "search":"",
+  "sortValue": "ASC",
+  "sortKey": "created_at",
+  "requestFilter": {
+    "tag_name": [],
+    "staff": [],
+    "status": [
+      "Pending",
+      "Completed"
+    ],
+        "startDate": "2026-01-05",
+    "endDate": "2026-03-25",
+        "scheduleStartDate": "2026-01-05",
+    "scheduleEndDate": "2026-03-25",
+  }
+}
+
+{
+  "page": 1,
+  "perPage": 10,
+  "search": "                                                         ",
+  "sortValue": "ASC",
+  "sortKey": "created_at",
+  "requestFilter": {
+    "tag_name": ["new"],
+    "staff": [],
+    "status": [
+"Delivered"
+    ],
+        "startDate": "2026-01-05",
+    "endDate": "2026-03-25",
+        "scheduleStartDate": "2026-01-05",
+    "scheduleEndDate": "2026-03-25"
+  }
+}
+
+{
+  "page": 1,
+  "perPage": 10
+  
+}
+
+{
+  "page": 1,
+  "perPage": 10,
+  "search": "",
+  "sortValue": "ASC",
+  "sortKey": "created_at",
+  "requestFilter": {
+    "tag_name": [
+      "new"
+   
+    ],
+    "staff": [
+"nahihaikoi2"
+    ],
+    "status": [
+      "Failed",
+      "Success"
+    ],
+    "startDate": "2026-01-10",
+    "endDate": "2026-03-05",
+    "scheduleStartDate": "2026-01-15",
+    "scheduleEndDate": "2026-03-05"
+  }
+}
+
+
+//////////////////////////////////////corrrect 1/////////////////////
+
+{
+  "page": 1,
+  "perPage": 10,
+  "search": "",
+  "sortValue": "ASC",
+  "sortKey": "created_at",
+  "requestFilter": {
+
+    "status": [
+      "Failed",
+      "Success","Delivered"
+    ],
+    "startDate": "2026-01-10",
+    "endDate": "2026-03-05",
+    "scheduleStartDate": "2026-01-15",
+    "scheduleEndDate": "2026-03-05"
+  }
+}
+//////////////////////////////////////////////////////////////////////
+
+{
+  "page": 1,
+  "perPage": 10,
+ 
+  "requestFilter": {
+
+    "status": [
+      "Failed",
+      "Success","Delivered"
+    ],
+    "startDate": "2026-01-10",
+    "endDate": "2026-03-05",
+  }
+}

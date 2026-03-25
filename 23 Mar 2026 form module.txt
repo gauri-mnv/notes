@@ -1,0 +1,37 @@
+23-Mar-2026
+BE-Form-Execute-Test-Cases-For-Download-Form
+form-module-prem
+https://medianv.atlassian.net/browse/BD-10026
+npm run format
+BE-Form-Form-Module-Optimization 
+
+BD-10026
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+git checkout -b BD-10026-BE-Form-Execute-Test-Cases-For-Download-Form wrong 
+
+git checkout -b bd-10026-be-form-execute-test-cases-for-download-form
+
+
+Title 
+Description
+
+Acceptance Criteria
+
+Definition of Ready (DoR)
+
+Definition of Done (DoD)
+
+
+I am owning this ticket today at (10:49,03-23-2026) and plan to complete it by EOD.
+ const userEmail = "testgauri06@gmail.com";
+TC_934,TC_935 passed 2 more to go ..
+
+PR request : https://gitlab.begindaily.in/backend/customer-portal/-/merge_requests/1767
+
+merged :https://gitlab.begindaily.in/backend/customer-portal/-/merge_requests/1767
+
+

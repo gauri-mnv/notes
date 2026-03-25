@@ -1,0 +1,158 @@
+ 6-mar-26
+BD-8978-BE-Form-Execute Test Cases For Form Settings
+BD-
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+if changes then create pr to form-module-prem branch
+
+
+git checkout -b BD-8978-Form-Execute-Test-Cases-For-Form-Settings
+
+FE>Forms>Forms Settings>Basic
+TS_752
+
+TS_002 -TS_088- TS_160
+
+Verify that the default "Thank you Page URL" input field displayed correctly
+git checkout -b BD-8978-Form-Execute-Test-Cases-For-Form-Settings
+
+forms/get-per-form-settings/1
+ 
+forms/create-per-form-settings'
+ 
+ 
+ forms/list-all-forms
+ {
+  "page": 1,
+  "perPage": 10,
+  "formFilter": {
+    "startDate": "2026-02-22",
+    "endDate": "2026-02-28",
+    "submissionStartDate": "2026-02-22",
+    "submissionEndDate": "2026-02-28",
+    "tags": [
+      
+    ],
+    "status": [
+     
+    ]
+  },
+   "sortKey": "formName",
+  "sortValue": "ASC",
+  "search": ""
+}
+
+
+{
+  "page": 1,
+  "perPage": 10,
+  "formFilter": {
+    "startDate": "2026-02-22",
+    "endDate": "2026-02-28",
+    "tags": [],
+    "status": [ ]
+  },
+  "sortKey": "formName",
+  "sortValue": "ASC",
+  "search": ""
+}
+
+ "sortKey must be one of the following values: formName, updatedAt, createdAt, isActive, submission, lastSubmission"
+
+
+UPDATE public.form_info
+SET form_last_submission_date = '2026-02-02 10:30:00+00'
+WHERE form_info_id = 1;
+
+UPDATE public.form_info
+SET form_last_submission_date = NOW()
+WHERE form_info_id = 1;
+
+SELECT * FROM public.form_info
+ORDER BY form_info_id ASC 
+
+UPDATE public.form_info
+SET form_last_submission_date = '2026-02-02 10:30:00+00'
+WHERE form_info_id = 1;
+
+UPDATE public.form_info
+SET form_last_submission_date = '2026-01-05 12:30:00+00'
+WHERE form_info_id = 3;
+
+UPDATE public.form_info
+SET form_last_submission_date = '2026-01-07 01:30:00+00'
+WHERE form_info_id = 2;
+
+UPDATE public.form_info
+SET form_last_submission_date = '2026-03-07 01:30:00+00'
+WHERE form_info_id = 4;
+
+UPDATE public.form_info
+SET form_last_submission_date = '2026-02-06 10:30:00+00'
+WHERE form_info_id = 6;
+
+
+ 'http://localhost:50001/api/forms/list-all-forms'
+ {
+  "page": 1,
+  "perPage": 20,
+  "formFilter": {
+    "startDate": "2026-01-01",
+    "endDate": "2026-03-31",
+    "submissionStartDate": "2026-01-05",
+    "submissionEndDate": "2026-03-25",
+    "tags": [],
+    "status": []
+  },
+  "sortKey": "lastSubmission",
+  "sortValue": "ASC",
+  "search": ""
+}
+
+
+ {
+  "page": 1,
+  "perPage": 10,
+  "formFilter": {
+    "startDate": "2026-01-01",
+    "endDate": "2026-03-31",
+    "submissionStartDate": "2026-01-05",
+    "submissionEndDate": "2026-03-25",
+    "tags": [],
+    "status": []
+  },
+  "sortKey": "lastSubmission",
+  "sortValue": "DESC",
+  "search": ""
+}
+
+
+{
+  "statusCode": 200,
+  "message": "Form fetched successfully",
+  "data": {
+    "forms_data": [
+      {
+        "form_name": "test2form",
+        "form_info_id": 2,
+        "is_active": true,
+        "submission": 0,
+        "last_submission": "2026-01-07T01:30:00.000Z",
+        "created_at": "2026-03-03T09:03:09.368Z",
+        "updated_at": "2026-03-03T09:46:20.402Z",
+        "tags": []
+      },
+      {
+        "form_name": "test form 3",
+        "form_info_id": 3,
+        "is_active": false,
+        "submission": 0,
+        "last_submission": "2026-01-05T12:30:00.000Z",
+        "created_at": "2026-03-03T09:34:57.887Z",
+        "updated_at": "2026-03-03T10:34:20.765Z",
+        "tags": []
+      },
+
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ABCDE

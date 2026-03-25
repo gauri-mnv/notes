@@ -1,0 +1,52 @@
+18-Mar-2026
+form-module-prem
+https://medianv.atlassian.net/browse/BD-10023
+npm run format
+BE-Form-Implementation-Form-Download
+
+BD-BD-10023
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+git checkout -b BD-10023-BE-Form-Implementation-Form-Download
+PR :https://gitlab.begindaily.in/backend/customer-portal/-/merge_requests/1638
+https://gitlab.begindaily.in/backend/customer-portal/-/merge_requests/1694
+
+
+https://devfw.begindaily.in/?type=submission&formId=46&locationId=CL001LC003
+
+  //  const userEmail = req.user.email;
+      const userEmail = "gauri@medianv.com"
+
+
+https://medianv.atlassian.net/browse/BD-10024
+
+git checkout -b BD-10024-BE-Form-Optimization-Form-Download-API
+
+
+      // const userEmail = "premdarji@medianv.com"
+      const userEmail = 'gauri@medianv.com';
+{
+  "username": "ayushpatel_1",
+  "password": "Test@123"
+}
+
+https://github.com/gauri-mnv/Crawler
+
+
+Download type: full
+Final URL for Puppeteer: https://devfw.begindaily.in/?type=submission&formId=9&locationId=CL001LC004&downloadType=full
+[Nest] 14524  - 03/19/2026, 10:09:38 AM   ERROR Error while using SMTP: TypeError: Failed to parse URL from [object Object]
+Download type: required
+Final URL for Puppeteer: https://devfw.begindaily.in/?type=submission&formId=8&locationId=CL001LC004&downloadType=required
+[Nest] 14524  - 03/19/2026, 10:12:30 AM   ERROR Error while using SMTP: TypeError: Failed to parse URL from [object Object]
+Download type: empty
+Final URL for Puppeteer: https://devfw.begindaily.in/?type=submission&formId=8&locationId=CL001LC004&downloadType=empty
+[Nest] 14524  - 03/19/2026, 10:13:28 AM   ERROR Error while using SMTP: TypeError: Failed to parse URL from [object Object]
+
+Next branch me ye changes aa jayenge ..
+left me upar stash kar ke 
+changes me upar ek command add kar ke 
+git stash apply karna 

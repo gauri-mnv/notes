@@ -1,0 +1,33 @@
+
+13 mar 25
+
+https://qaapi.begindaily.in/api/forms/copy-form
+
+https://qaapi.begindaily.in/api/forms/get-per-form-settings/16
+
+
+
+FE>Forms>Dashboard>Last Created Form
+
+TS_088-TC_267-TC_296 - Copy -https://qaapi.begindaily.in/api/forms/copy-form
+TS_089-TC_297-three dots 
+TS_090-TC_298-TC_309 -"Rename" https://qaapi.begindaily.in/api/forms/rename-form-by-id
+TS_091-TC_310-form Settings side drawer https://qaapi.begindaily.in/api/forms/get-per-form-settings/19
+TS_092-TC_311-Form Settings
+TS_093-TC_312-Form Settings
+TS_095-
+TS_097-Email Subject"-TC_337-
+
+https://docs.google.com/spreadsheets/d/1WMp0wzJ5CjFlh0Uj06Ik7fCxuNu3hSVE8FkxzPypt3g/edit?gid=0#gid=0
+
+https://drive.google.com/drive/folders/1Vgs-dKFxJqhUS3ZbK5BiS8VgpfVKz6mG?usp=drive_link
+
+
+TS_110-archive
+testgauri06@gmail.com
+Superhero movies bring thrilling battles, brave heroes, and epic stories that inspire fans everywhere
+
+
+I have finished testing the copy-form and form-settings features,and the form renaming is complete. 
+API links for https://qaapi.begindaily.in/api/forms/copy-form, https://qaapi.begindaily.in/api/forms/get-per-form-settings/19, and https://qaapi.begindaily.in/api/forms/rename-form-by-id are largely functional. 
+All remarks, status updates, and evidence have been logged in the https://docs.google.com/spreadsheets/d/1WMp0wzJ5CjFlh0Uj06Ik7fCxuNu3hSVE8FkxzPypt3g/edit?gid=0#gid=0 spreadsheet at this link: https://drive.google.com/drive/folders/1Vgs-dKFxJqhUS3ZbK5BiS8VgpfVKz6mG?usp=drive_link.

@@ -1,0 +1,148 @@
+11-Mar-2026
+
+https://medianv.atlassian.net/browse/BD-9232
+BD-9232-BE-Form-Execute-Test-Cases-For-Form-Archive-And-Spam
+
+BD-
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+git checkout -b BD-9232-BE-Form-Execute-Test-Cases-For-Form-Archive-And-Spam
+
+
+I have tested the Form settings some remark.status,evidance columns are updated in sheet: https://docs.google.com/spreadsheets/d/1WMp0wzJ5CjFlh0Uj06Ik7fCxuNu3hSVE8FkxzPypt3g/edit?gid=0#gid=0
+Testing pictures are in the new folder: https://drive.google.com/drive/folders/1dMho7g4YtPfksWWRArB82qnYipTUsnAO?usp=drive_link
+For the referance check and to know if anything else is pending.
+also done some API Error Optimization: https://docs.google.com/document/d/1nk3DJ-Ke7rrLSZe4dQZCvje3PJOIkVDa_itOUY6vjPw/edit?usp=sharing
+
+QA :- https://qacp.begindaily.in/login
+ayushpatel_1
+DevinQA@test123#
+
+
+CL007LC002
+
+{currentLocation: "CL007LC006", previousLocation: "CL007LC002"}
+currentLocation
+: 
+"CL007LC006"
+previousLocation
+: 
+"CL007LC002"
+
+
+{currentLocation: "CL007LC002", previousLocation: "CL007LC008"}
+currentLocation
+: 
+"CL007LC002"
+previousLocation
+: 
+"CL007LC008"
+
+
+
+
+https://dev-ap.begindaily.in/api-docs
+
+https://dev-cp.begindaily.in/api-docs
+
+https://dev-cp.begindaily.in/api/
+
+
+https://qaapi.begindaily.in/api-docs
+[11:13 AM] Prem Darji
+same Daily_admin
+daily_admin@1212
+
+{
+  "username": "ayushpatel_1",
+  "password": "DevinQA@test123#"
+}
+
+
+QA :- https://qacp.begindaily.in/login
+ayushpatel_1
+DevinQA@test123#
+
+dev
+ayushpatel_1
+ 
+Test@123
+ 
+
+FE>Forms>Archive & Spam>Submission Archive https://docs.google.com/document/d/1_nJYSH3Us3QQ6EWFiiFqmKFvhOP3UqwT1UUYTtWf_0k/edit?usp=sharing
+
+  o       p         q
+remark  status     evidance 
+edit   pass/fail    proof
+
+
+{
+  "page": 1,
+  "perPage": 10,
+  "sortKey": "",
+  "sortValue": "DESC",
+  "search": ""
+  
+}
+
+{
+  "page": 1,
+  "perPage": 10,
+  "sortKey": "",
+  "sortValue": "DESC",
+  "search": "attendance form",
+  "archiveFormFilter": {
+    "archiveStartDate": "2026-01-01",
+    "archiveEndDate": "2026-03-12",
+    "submissionStartDate": "2026-02-01",
+    "submissionEndDate": "2026-03-31",
+    "tags": []
+  }
+}
+
+
+  "archiveFormFilter": {
+    "archiveStartDate": "2026-01-01",
+    "archiveEndDate": "2026-03-11",
+    "submissionStartDate": "2026-01-01",
+    "submissionEndDate": "2026-03-11",
+    "tags": []
+  }
+  
+  {
+  "page": 1,
+  "perPage": 10,
+  "sortKey": "",
+  "sortValue": "DESC",
+  "search": ""
+
+}
+
+{
+  "page": 1,
+  "perPage": 10,
+  "formFilter": {
+    "startDate": "2025-01-01",
+    "endDate": "2026-03-11",
+    "submissionStartDate": "2025-01-05",
+    "submissionEndDate": "2026-03-11",
+    "tags": [],
+    "status": []
+  },
+  "sortKey": "createdAt",
+  "sortValue": "DESC",
+  "search": ""
+}
+
+{
+  "page": 1,
+  "perPage": 10,
+  "type": "isSpam",
+  "sortKey": "submissionDate",
+  "sortValue": "desc",
+  "search": ""
+ 
+}

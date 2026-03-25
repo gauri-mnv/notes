@@ -1,0 +1,129 @@
+10-Mar-2026
+
+https://medianv.atlassian.net/browse/BD-8525
+BD-8525
+
+BD-8525-BE-Form-Optimization-Form-Download 
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+git checkout -b BD-8525-BE-Form-Optimization-Form-Download 
+if changes then create pr to form-module-prem branch
+
+
+git checkout -b 
+
+Going to verify that the pdf-worker-app created, correctly handles multi-step navigation, 
+maintains CSS visual fidelity (layouts, colors, grids), and extracts accurate data logs into JSON.
+
+Acceptance Criteria:
+
+Multi-Page Flow: Puppeteer must navigate through all routes without losing session data.
+
+Visual Fidelity (CSS): The generated PDF must match the web UI’s styling, including grid layouts, headers, and custom fonts.
+
+Dynamic Content: Verify that dynamic fields (e.g., Star Rating, Signatures) are rendered correctly in the PDF.
+
+JSON Mapping: Data extraction must capture specific labels instead of generic placeholders.
+
+Definition of Ready (DoR):  
+
+NestJS service is active with pdf-lib and puppeteer configured.
+
+CSS is optimized for @media print in the React/EJS templates.
+
+Definition of Done (DoD): 
+
+100% success rate in capturing 3+ page forms.
+
+Visual confirmation that PDF layout is not broken.
+
+JSON file verified for data accuracy in the stored_forms_react folder.
+
+
+
+https://devcp.begindaily.in/api-docs
+
+BD-4805
+
+FE>Forms>Archive & Spam>Form Archive    https://docs.google.com/document/d/1ao3grWxU4rOkoJPbpAK3WBmmcVQv9--DKjZUXNL_MXo/edit?usp=sharing
+FE>Forms>Archive & Spam>Submission Archive https://docs.google.com/document/d/1_nJYSH3Us3QQ6EWFiiFqmKFvhOP3UqwT1UUYTtWf_0k/edit?usp=sharing
+FE>Forms>Archive & Spam>Submission Spam
+ke liye 
+Story ID
+Test Case ID
+Test Case Title
+
+
+TS_660
+TC_1971-TC_2023
+TC_2025-
+  o       p         q
+remark  status     evidance 
+edit   pass/fail    proof
+
+
+TC_1971
+
+TS_691
+
+
+
+roshanroshan_1
+Test@123#
+
+
+vishalvishal_1
+Test@123#
+
+
+
+EMR's 
+ClearDent 
+172.16.1.79
+password  - Admin@123
+Admin :- Admin@123
+
+
+Dantrix 
+172.16.1.104
+Akshay QA
+MediaNV
+
+
+Tracker and OpenDental
+172.16.1.159
+Username: Admin
+Password: Admin@123
+
+
+Execute test cases for Forms > Archive & Spam > Submission Archive. The primary focus is validating the Remark Status accuracy and capturing evidence for the current build.
+
+Acceptance Criteria
+
+Execute all test cases in the Submission Archive suite.
+
+Verify Remark Status updates reflect actual submission states.
+
+Attach supporting evidence (screenshots/logs) for all results.
+
+Log and link defects for any observed failures.
+
+Definition of Ready (DoR)
+
+Test environment is accessible.
+
+Test cases and archive data are prepared.
+
+Definition of Done (DoD)
+
+All test cases are marked as Pass/Fail.
+
+Evidence is attached to the ticket.
+ 
+
+
+
+

@@ -1,0 +1,134 @@
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+
+https://medianv.atlassian.net/browse/BD-8258
+ 
+if changes then create pr to form-module-prem branch
+
+
+git checkout -b BD-8258-Form-Copy-form-optimization
+You cancopy also do:
+
+git pull origin form-module-prem
+
+Which means:
+
+Pull form-module-prem from remote and merge into my current branch.
+
+
+localhost:172.16.0.163:50001
+same Daily_admin
+daily_admin@1212
+
+superadmin@yopmail.com
+admin@123
+
+
+ayushpatel_1
+ 
+Test@123
+
+	{
+	  "username": "ayushpatel_1",
+	  "password": "Test@123"
+	}
+/update-token' 
+Generates a new JWT access token when the user switches location. The new token contains the updated active location context and invalidates the previous token.
+{
+  "currentLocation": "CL001LC003",
+  "previousLocation": "CL001LC005"
+}
+
+{CL001LC006,CL001LC005,CL001LC004,CL001LC003,CL001LC002,CL001LC001}
+
+ME:dbName loc_cl001lc005
+formId, locationId 1 [ 'CL035LC001' ]
+
+CL001LC003
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwicm9sZSI6IkNsaWVudFVzZXIiLCJsb2NhdGlvbklkIjoiQ0wwMDFMQzAwNSIsImlhdCI6MTc3MjA4NTcwNywiZXhwIjoxNzcyMTcyMTA3fQ.z4wUYo5lQgMuusExuzMX8cLhVJ2avN8ftBXItmt72w8
+
+Ayush
+P@ssw0rd
+
+darjiprem_2
+P@ssw0rdget-form-revision-history
+
+{
+  "username": "darjiprem_2",
+  "password": "P@ssw0rd"
+}
+
+ API_SECRET_KEY=mancactusactionwayemergerallyacousticcancel
+ 
+ {
+  "currentLocation": "CL035LC003",
+  "previousLocation": "CL034LC001"
+}
+ 
+ dbName loc_cl035lc003
+ CL034LC001
+ {
+  "patientDetail": [
+    {
+      "name": "nikh test",
+      "patient_email_address": "test@example.com",
+      "patient_phone_number": "2025550173"
+    }
+  ],
+  "form_message": "Hello, please fill the form",
+  "schedule_now": true,
+  "scheduled_at": "",
+  "form_info_id": "form_info_123",
+  "scheduled_time": "14:30"
+}
+ 
+ ocationId CL035LC001
+dbName loc_cl035lc001
+
+{
+  "patientDetail": [
+    {
+      "name": "nikh test",
+      "patient_email_address": "test@example.com",
+      "patient_phone_number": "2025550173"
+    }
+  ],
+  "form_message": "Hello, please fill the form",
+  "schedule_now": true,
+  "scheduled_at": "",
+  "form_info_id": "form_info_123",
+  "scheduled_time": "14:30"
+}
+
+	
+124	
+"ClientUser"	
+"$2b$10$l1pHZcPO77FIdQP1UoDplufESHNPKkjM8wCQqDZJQrbRm1xoOQlP."	
+"testuser_2"	
+"CL035C01"		
+"superadmin@yopmail.com"	
+"2025550173"	
+"nikh"	
+"test"	
+"System Administrator"	
+true	false	
+"{CL035LC001,CL035LC002}"	
+"CL035"	"01"	
+
+116	"ClientUser"	
+"$2b$10$H.INbjUuUHu7o4axfmkIXuwbPooGJviKVqZO/QC5uVWcfLiJAdWUW"	
+"nimeshdevaliya_3"	
+"CL026C02"	
+"test@1234.com"		
+"4067878787"	
+"nimesh"	
+"Devaliya"	
+"admin"	
+true	
+false	
+"{CL026LC002,CL026LC001}"	
+"CL026"	"02"	

@@ -1,0 +1,90 @@
+{
+  "statusCode": 200,
+  "message": "Phone number data found successfully.",
+  "data": [
+    {
+      "id": 14,
+      "name": "",
+      "phonenumber": "+18076962334",
+      "type": "",
+      "source": "",
+      "voiceservice": true,
+      "messageservice": true,
+      "status": false,
+      "createdat": "2026-02-23T08:09:24.473Z",
+      "updatedat": "2026-02-23T08:09:24.473Z",
+      "forwardto": null,
+      "module": null
+    },
+    {
+      "id": 12,
+      "name": "RCWP_Main",
+      "phonenumber": "+13659095427",
+      "type": "tracking",
+      "source": "Google",
+      "voiceservice": true,
+      "messageservice": true,
+      "status": true,
+      "createdat": "2026-02-10T05:16:57.055Z",
+      "updatedat": "2026-02-11T13:11:29.995Z",
+      "forwardto": {
+        "name": "Direct",
+        "value": null
+      },
+      "module": [
+        "Phone",
+        "ChatWithPatient",
+        "Form",
+        "Reminder",
+        "WebsiteChatWidget"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Main Number",
+      "phonenumber": "+12498060697",
+      "type": "direct",
+      "source": "Direct",
+      "voiceservice": true,
+      "messageservice": true,
+      "status": true,
+      "createdat": "2026-01-22T05:45:34.553Z",
+      "updatedat": "2026-02-11T06:52:35.551Z",
+      "forwardto": {
+        "name": "Direct",
+        "value": null
+      },
+      "module": [
+        "Phone",
+        "Review"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "",
+      "phonenumber": "+15875344219",
+      "type": null,
+      "source": null,
+      "voiceservice": false,
+      "messageservice": false,
+      "status": false,
+      "createdat": "2026-02-05T11:32:20.254Z",
+      "updatedat": "2026-02-06T12:37:28.972Z",
+      "forwardto": null,
+      "module": null
+    },
+    {
+      "id": 6,
+      "name": "",
+      "phonenumber": "+18076962333",
+      "type": null,
+      "source": "",
+      "voiceservice": true,
+      "messageservice": true,
+      "status": false,
+      "createdat": "2026-02-05T11:47:25.936Z",
+      "updatedat": "2026-02-06T12:14:06.249Z",
+      "forwardto": null,
+      "module": null
+    }
+  ]

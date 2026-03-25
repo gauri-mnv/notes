@@ -1,0 +1,16 @@
+16-Mar-2026
+
+
+https://medianv.atlassian.net/browse/BD-10021
+
+BD-10021-BE-Form-Optimization-Form-Download
+
+BD-BD-10021
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+git checkout -b BD-10021-BE-Form-Optimization-Form-Download
+
+take pull from auth-change-prem branch

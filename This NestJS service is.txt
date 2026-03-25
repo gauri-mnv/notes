@@ -1,0 +1,97 @@
+This NestJS service is designed to power a **Dashboard Widget** that tracks form-related metrics. It compares data from a current date range against a previous period of equal length to show growth.
+
+The code uses **TypeORM's QueryBuilder** to perform these operations across two main tables: `FormRequest` (sent/scheduled forms) and `FormSubmission` (completed forms).
+
+---
+
+## 1. Core Database Operations
+
+The service performs four specific "Count" operations to generate the widget metrics:
+
+### A. Total Forms Sent (Delivered)
+
+**Method:** `getDeliveredFormsCount`
+
+* **Logic:** It counts unique `form_info_i d` entries.
+* **Filters:** Excludes any records where the status is 'Failed'.
+* **Purpose:** Shows how many distinct types of forms were successfully dispatched.
+
+### B. Form Requests Sent (Gross Volume)
+
+**Method:** `getFormRequestsSentCount`
+
+* **Logic:** A simple count of all rows in the `FormRequest` table within the date range.
+* **Filters:** Excludes 'Failed' status.
+* **Purpose:** Tracks the total "traffic" or volume of forms sent out, regardless of whether they were unique.
+
+### C. Form Submissions (Completed)
+
+**Method:** `getFormSubmissionCount`
+
+* **Logic:** Queries the `FormSubmission` table.
+* **Filters:** * `request_id` must not be null or empty.
+* **Regex Check:** `~ '^[0-9]+$'` ensures the ID is numeric (likely to avoid casting errors during joins).
+
+
+* **Purpose:** Tracks how many forms were actually filled out by users.
+
+### D. Pending Forms (The "Left Join" Logic)
+
+**Method:** `getPendingFormsCount`
+
+* **Logic:** This is the most complex query. It performs a `LEFT JOIN` from `FormRequest` to `FormSubmission`.
+* **Constraint:** It specifically looks for `FormRequests` that **do not** have a matching `FormSubmission`.
+* **Visual Logic:**
+* **Purpose:** Identifies "ghost" requests—forms that were sent out but never completed by the recipient.
+
+---
+
+## 2. Dynamic Multi-Tenancy Logic
+
+One of the most interesting parts of this file is how it selects the database:
+
+```typescript
+const dbName = "location_101"; // Dynamically determined via prefix + locationId
+const repoMap = await this.ormEntity({
+  database: dbName,
+  entities: [featureList.FormRequest, featureList.FormSubmission],
+});
+
+```
+
+The service doesn't use a static connection. It uses a helper (`ormEntity`) to switch to a **specific location's database** on the fly. This implies your architecture is "Database-per-Tenant."
+
+---
+
+## 3. The "Comparison" Flow
+
+To calculate growth, the `formsDisplayWidget` method follows this pattern:
+
+1. **Calculate Date Ranges:** If you ask for the last 7 days, it automatically calculates the 7 days *before* that.
+2. **Parallel Execution:** It uses `Promise.all()` to run 6 queries simultaneously (Current vs. Previous for three metrics). This is a performance best practice to reduce API latency.
+3. **Growth Formula:**
+
+$$\text{Growth \%} = \left( \frac{\text{Current} - \text{Previous}}{\text{Previous}} \right) \times 100$$
+
+
+
+*(Handled by the `calculateGrowth` helper, with safety checks for division by zero).*
+
+---
+
+## 4. Summary Table of Queries
+
+| Metric | Primary Table | Filter/Condition | Key SQL Feature |
+| --- | --- | --- | --- |
+| **Delivered** | `FormRequest` | `status != 'Failed'` | `COUNT(DISTINCT)` |
+| **Sent** | `FormRequest` | `status != 'Failed'` | `COUNT(*)` |
+| **Submitted** | `FormSubmission` | `request_id` is numeric | `Regex (~)` |
+| **Pending** | Both | `Submission.id IS NULL` | `LEFT JOIN` |
+
+---
+
+### A Note on the "Demo" Mode
+
+The `getWidgetDemoData` method is a **mock replicator**. If the `locationId` matches a specific "demo" ID, it skips the database entirely and runs the same logic (joins, filters, and growth) against hardcoded arrays in memory. This is great for testing or showing the UI to potential clients without needing real data.
+
+**Would you like me to explain how to optimize the `getPendingFormsCount` query or help you refactor the date utility logic?**

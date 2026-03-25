@@ -1,0 +1,296 @@
+execute test cases for form module settiings and per form module settings
+
+https://medianv.atlassian.net/browse/BD-8973
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+if changes then create pr to form-module-prem branch
+
+git checkout -b BD-8973-Form-Execute-Form-And-Per-Form-Setting-Test-Cases
+
+You can also do:
+git pull origin form-module-prem
+
+
+
+ 'http://localhost:50001/api/forms/form-module-per-location-settings' 
+
+test:
+{
+  "form_module_setting_id": "2",
+  "location_logo": "https://i.ibb.co/jv4JLvPk/login1.png",
+  "form_duration_type": "Days",
+  "form_duration_limit": 7,
+  "form_download_type": "full",
+  "form_font": "Poppins",
+  "form_font_color": "#000000",
+  "form_theme_color": "#FF5733",
+  "form_background_color": "#FFFFFF"
+}
+
+https://dev-cp.begindaily.in/api/forms/get-form-module-per-location-settings
+
+{statusCode: 200, message: "Form module settings fetch succesfully",…}
+data
+: 
+{form_module_setting_id: 2, basic_settings: {form_download_type: "full",…},…}
+appearance_Settingsimport { HttpStatus, Injectable } from '@nestjs/common';
+import {
+  FormModulePerLocationSettingRequestDto,
+  FormModulePerLocationSettingResponseDto,
+} from '../dto';
+import { errorResponse, GenericResponse, sendResponse } from '@common/http';
+import { RESPONSE_MESSAGES } from '@common/constants';
+import { CommonMessages } from '@common/constants/messages/common.messages';
+import { daily } from '@common/decorators';
+import { Repository } from 'typeorm';
+import {
+  AssetsService,
+  EntitiesByModule,
+  svcTypes,
+} from '@assets/assets.service';
+import { FormModuleSetting } from '@assets/cp-entity/forms/form_module_setting.entity';
+import { response } from 'express';
+import { UploadToS3Service } from '@common/upload-to-s3/upload-to-s3.service';
+import { Modules } from '@common/enums';
+
+const allSVC: svcTypes = AssetsService.getAllSvcNames();
+const featureList: EntitiesByModule<typeof allSVC.FORMS> =
+  AssetsService.getAllFeature(allSVC.FORMS);
+
+@Injectable()
+export class FormModulePerLocationSettingsService {
+  constructor(private readonly uploadToS3Service: UploadToS3Service) {}
+  @daily()
+  private ormEntity({ ...options }): any {
+    return options.return(options);
+  }
+
+  private formSettingRepo: Repository<FormModuleSetting>;
+
+  async formModulePerLocationSettings(
+    formModulePerLocationSettingRequestDto: FormModulePerLocationSettingRequestDto,
+    req?: any,
+  ): Promise<GenericResponse<FormModulePerLocationSettingResponseDto | null>> {
+    try {
+      // const dbName = 'location_101';
+      const prefix = process.env.LOCATION_DB_PRIFIX;
+      const locationId = req?.user?.locationId;
+      const db = `${prefix}${locationId}`;
+      const dbName = db.toLowerCase();
+
+      const currentUserId = String(req?.user?.userId);
+
+      this.formSettingRepo = await this.ormEntity({
+        database: dbName,
+        entities: [featureList.FormModuleSetting],
+      });
+
+      this.formSettingRepo =
+        this.formSettingRepo[featureList.FormModuleSetting];
+
+      const result = await this.formSettingRepo.findOne({
+        where: {
+          formModuleSettingId: Number(
+            formModulePerLocationSettingRequestDto.form_module_setting_id,
+          ),
+        },
+      });
+
+      if (!result) {
+        return sendResponse(
+          RESPONSE_MESSAGES.FORMS.FAILED_TO_FETCH_FORM_MODULE_SETTINGS,
+          null,
+          HttpStatus.NOT_FOUND,
+        );
+      }
+
+      let logoUrl = result.locationLogo;
+
+      // Check if new logo is provided (Base64)
+      if (
+        formModulePerLocationSettingRequestDto.location_logo &&
+        formModulePerLocationSettingRequestDto.location_logo.trim().length > 0
+      ) {
+        const uploadResult = await this.uploadToS3Service.uploadBase64FileToS3(
+          Modules.FORMS,
+          formModulePerLocationSettingRequestDto.location_logo,
+          'location_101',
+        );
+
+        logoUrl = uploadResult.url;
+      }
+
+      const updated = {
+        formModuleSettingId: result.formModuleSettingId,
+        ...formModulePerLocationSettingRequestDto,
+      };
+
+      const updateResult = await this.formSettingRepo.update(
+        {
+          formModuleSettingId: result.formModuleSettingId,
+        },
+        {
+          locationLogo: logoUrl,
+          formDurationType:
+            formModulePerLocationSettingRequestDto.form_duration_type ??
+            result?.formDownloadType,
+          formDurationLimit:
+            formModulePerLocationSettingRequestDto.form_duration_limit ??
+            result?.formDurationLimit,
+          formDownloadType:
+            formModulePerLocationSettingRequestDto.form_download_type ??
+            result?.formDownloadType,
+          formFont:
+            formModulePerLocationSettingRequestDto.form_font ??
+            result?.formFont,
+          formFontColor:
+            formModulePerLocationSettingRequestDto.form_font_color ??
+            result?.formFont,
+          formThemeColor:
+            formModulePerLocationSettingRequestDto.form_theme_color ??
+            result?.formThemeColor,
+          formBackgroundColor:
+            formModulePerLocationSettingRequestDto.form_background_color ??
+            result?.formBackgroundColor,
+          updatedBy: currentUserId,
+        },
+      );
+
+      const updatedSetting = await this.formSettingRepo.findOne({
+        where: {
+          formModuleSettingId: result.formModuleSettingId,
+        },
+      });
+
+      const response: FormModulePerLocationSettingResponseDto | null = {
+        form_module_setting_id: String(updated?.formModuleSettingId),
+      };
+
+      return sendResponse(
+        RESPONSE_MESSAGES.FORMS.UPDATE_FORM_MODULE_SETTINGS,
+        response,
+        HttpStatus.OK,
+      );
+    } catch (error) {
+      return errorResponse(
+        HttpStatus.INTERNAL_SERVER_ERROR,
+        CommonMessages.INTERNAL_ERROR,
+        error instanceof Error ? error.message : String(error),
+      );
+    }
+  }
+}
+
+: 
+{form_font: "sans-serif", form_font_color: "#000000", form_theme_color: "#FF5733",…}
+form_background_color
+: 
+"#FFFFFF"
+form_font
+: 
+"sans-serif"
+form_font_color
+: 
+"#000000"
+form_theme_color
+: 
+"#FF5733"
+basic_settings
+: 
+{form_download_type: "full",…}
+form_download_type
+: 
+"full"
+form_duration_limit
+: 
+7
+form_duration_type
+: 
+"Day"
+location_address
+: 
+"Thaltej, Gujarat, India"
+location_logo
+: 
+"https://begindaily-local.sfo3.digitaloceanspaces.com/forms/location_101.jpg"
+location_name
+: 
+"Ahmedabad Clinic"
+form_module_setting_id
+: 
+2
+message
+: 
+"Form module settings fetch succesfully"
+statusCode
+: 
+200
+
+{
+    "statusCode": 200,
+    "message": "Form module settings fetch succesfully",
+    "data": {
+        "form_module_setting_id": 2,
+        "basic_settings": {
+            "form_download_type": "full",
+            "location_logo": "https://begindaily-local.sfo3.digitaloceanspaces.com/forms/location_101.jpg",
+            "form_duration_type": "Day",
+            "form_duration_limit": 7,
+            "location_name": "Ahmedabad Clinic",
+            "location_address": "Thaltej, Gujarat, India"
+        },
+        "appearance_Settings": {
+            "form_font": "sans-serif",
+            "form_font_color": "#000000",
+            "form_theme_color": "#FF5733",
+            "form_background_color": "#FFFFFF"
+        }
+    }
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+https://dev-cp.begindaily.in/api/forms/form-module-per-location-settings
+
+{form_module_setting_id: "2", form_duration_type: "Week", form_duration_limit: 4,…}
+form_background_color
+: 
+"#FFFFFF"
+form_download_type
+: 
+"full"
+form_duration_limit
+: 
+4
+form_duration_type
+: 
+"Week"
+form_font
+: 
+"sans-serif"
+form_font_color
+: 
+"#000000"
+form_module_setting_id
+: 
+"2"
+form_theme_color
+: 
+"#FF5733"
+location_logo
+: 
+"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoA
+
+{statusCode: 404, message: "Failed to fetch form module settings", data: []}
+data
+: 
+[]
+message
+: 
+"Failed to fetch form module settings"
+statusCode
+: 
+404
+
+{"statusCode":404,"message":"Failed to fetch form module settings","data":[]}

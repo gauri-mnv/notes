@@ -1,0 +1,73 @@
+Based on the screenshot you shared, the error "Invalid hex color code" means the input fields are expecting a specific format for colors that they aren't receiving.In web development, a Hex (Hexadecimal) code must follow a very specific pattern: a pound sign (#) followed by exactly 6 characters (numbers 0-9 and letters A-F).Why it's failing in your screenshot:Looking at your inputs, you are entering RGB values (numbers separated by commas) instead of Hex codes:Font Color: You entered 33,33,33. The system wants something like #212121.Theme Color: You entered #17,47,73. The commas make this invalid. It should likely be #112F49.Background Color: You entered 255,255,255. The system wants #FFFFFF.How to fix it:You need to convert those comma-separated numbers into a single string starting with #. Here is a quick reference for the colors you seem to be trying to use:Your InputCorrect Hex Code33, 33, 33#21212117, 47, 73#112F49255, 255, 255#FFFFFFA Note for your Code:If you want your app to accept those comma-separated values, you would need to change your frontend validation logic or add a function in your NestJS service to convert RGB strings to Hex before saving them to the database. Currently, your database or frontend is strictly requiring the #RRGGBB format.
+
+
+
+Your Input,Correct Hex Code
+"33, 33, 33",#212121
+"17, 47, 73",#112F49
+"255, 255, 255",#FFFFFF
+
+{statusCode: 200, message: "Form module settings fetch succesfully",…}
+data
+: 
+{form_module_setting_id: 1, basic_settings: {form_download_type: "full",…},…}
+appearance_Settings
+: 
+{form_font: "Poppins", form_font_color: "33,33,33", form_theme_color: "17,47,73",…}
+form_background_color
+: 
+"255,255,255"
+form_font
+: 
+"Poppins"
+form_font_color
+: 
+"33,33,33"
+form_theme_color
+: 
+"17,47,73"
+basic_settings
+: 
+{form_download_type: "full",…}
+form_download_type
+: 
+"full"
+form_duration_limit
+: 
+0
+form_duration_type
+: 
+"never"
+location_address
+: 
+"Thaltej, Gujarat, India"
+location_logo
+: 
+"https://begindaily-local.sfo3.digitaloceanspaces.com/forms/location_101.jpg"
+location_name
+: 
+"Ahmedabad Clinic"
+form_module_setting_id
+: 
+1
+message
+: 
+"Form module settings fetch succesfully"
+statusCode
+: 
+200
+
+
+020", form_theme_color: "#8b9eb6",…}
+form_background_color: "#f3d8d3"
+form_font: "'Georgia', serif"
+form_font_color: "#602020"
+form_theme_color: "#8b9eb6"
+basic_settings: {form_download_type: "empty",…}
+form_download_type: "empty"
+form_duration_limit: 7
+form_duration_type: "Day"
+location_address: "123 MG Road Near Vijay Nagar Square"
+location_logo: "https://begindaily-dev.s3.ap-south-1.amazonaws.com/forms/location_101.png"
+location_name: "Form Prem 1"
+

@@ -1,0 +1,49 @@
+ const tagIds: number[] =
+          typeof getFormDetailsById?.tags === 'string' &&
+          getFormDetailsById?.tags?.trim() &&
+          getFormDetailsById?.tags?.trim() !== '{}'
+            ? getFormDetailsById?.tags
+                ?.trim()
+                .replace(/[{}]/g, '')
+                .replace(/"/g, '')
+                .split(',')
+                .filter(Boolean)
+                .map((id) => Number(id.trim()))
+            : [];
+
+        let tagNames: string[] = [];
+        
+        
+        {
+  "form_info_ids": [
+    {
+      "form_info_id": "form_101",
+      "locationId": "loc_001"
+    },
+    {
+      "form_info_id": "form_102",
+      "locationId": "loc_002"
+    }
+  ],
+  "form_request_id": "req_987",
+  "form_submission_id": "sub_456",
+  "locationId": "123456"
+}
+
+import { Module } from '@nestjs/common';
+import { CsrFormSubmissionService } from './CSR-form-submission.service';
+import { CreateCsrFormSubmissionController } from './CSR-form-submission.controller';
+//  import { AuthModule } from 'src/modules/auth/auth.module';
+import { SeoSubmission } from '@entities/seo-submisstion';
+import { TypeOrmModule } from '@nestjs/typeorm';
+@Module({
+  //   imports: [AuthModule],
+  imports: [
+    TypeOrmModule.forFeature([SeoSubmission])
+  ],
+
+  controllers: [CreateCsrFormSubmissionController],
+  providers: [CsrFormSubmissionService],
+})
+export class CsrFormSubmissionModule {}
+

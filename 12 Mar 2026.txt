@@ -1,0 +1,28 @@
+12-Mar-2026
+
+https://medianv.atlassian.net/browse/BD-9232
+BD-10019-BE-Form-Form-Settings-Optimization
+
+BD-BD-10019
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+git checkout -b BD-10019-BE-Form-Form-Settings-Optimization
+
+[1:12 PM] Prem Darji
+take pull from auth-change-prem branch
+ 
+
+https://qaapi.begindaily.in/api/forms/get-form-module-per-location-settings
+https://qaapi.begindaily.in/api/forms/form-module-per-location-settings
+http://localhost:50001/api/forms/create-per-form-settings
+http://localhost:50001/api/forms/get-per-form-settings/1
+
+
+testgauri06@gmail.com
+test@Gb123
+
+
+

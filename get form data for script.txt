@@ -1,0 +1,63 @@
+
+get-form-data-for-script
+{CL001LC006,CL001LC005,CL001LC004,CL001LC003,CL001LC002,CL001LC001}
+
+correct payload: {
+  
+  "form_request_id": "4",
+  "locationId": "CL001LC005"
+}
+
+or 
+{
+  "form_submission_id": "2",
+    "locationId": "CL001LC005"
+}
+or 
+{"form_info_ids": [
+    {
+      "form_info_id": "3",
+      "locationId": "CL001LC005"
+    },
+    {
+      "form_info_id": "4",
+      "locationId": "CL001LC005"
+    }
+  ]}
+
+popular error ...due to incorrect payload: 
+500	
+Error: Internal Server Error
+
+Response body
+Download
+{
+  "data": [],
+  "statusCode": 500,
+  "message": "Internal server error",
+  "errors": "Cannot read properties of undefined (reading 'FormModuleSetting')"
+}
+
+
+change 2
+last me location ke wajah se error tha "form_info_ids" me:
+           const prefix = process.env.LOCATION_DB_PRIFIX;
+         const locationId1 = locationId;
+         const db = `${prefix}${locationId1}`;
+        const dbName = db.toLowerCase();
+no no 
+{
+  "form_info_ids": [
+    {
+      "form_info_id": "3",
+      "locationId": "CL001LC005"
+    },
+    {
+      "form_info_id": "4",
+      "locationId": "CL001LC005"
+    }
+  ],
+  "form_request_id": "79",
+  "form_submission_id": "4",
+  "locationId": "CL001LC005"
+}

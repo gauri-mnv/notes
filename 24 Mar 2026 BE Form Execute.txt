@@ -1,0 +1,42 @@
+24-Mar-2026
+BE-Form-Execute-Test-Cases
+
+form-module-prem
+https://medianv.atlassian.net/browse/BD-10027
+npm run format
+BE-Form-Execute-Test-Cases
+
+BD-10027
+git remote -v
+branch format
+ 
+git checkout -b ticketId-ticket-description
+
+git checkout -b BD-10027-BE-Form-Execute-Test-Cases
+
+git checkout -b bd-10027-be-form-execute-test-cases
+
+
+Title 
+Description
+
+Acceptance Criteria
+
+Definition of Ready (DoR)
+
+Definition of Done (DoD)
+
+
+I am owning this ticket today at (10:30,03-24-2026) and plan to complete it by EOD.
+
+
+ const userEmail = "testgauri06@gmail.com";
+TC_934,TC_935 passed 2 more to go ..
+
+TC_1905-TC_2023-TC_2150
+
+FE >> Form Module >> Create Rating commponent & its properties drawer -completed - TC_1905-TC_1934
+FE>Forms>Archive & Spam>Form Archive -completed -TC_1936-TC_2024
+FE>Forms>Archive & Spam>Submission Archive -TC_2037
+
+

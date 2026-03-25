@@ -1,0 +1,71 @@
+  'http://localhost:50001/api/forms/form-submission' 
+  
+  {
+  "formId": "1",
+  "formData": "[{\"frm_daily_id\":\"bQPR\",\"frm_daily_name\":\"HeadingText\",\"frm_daily_type\":\"text\",\"frm_daily_component\":\"HeadingText\",\"frm_daily_label\":\"\",\"frm_daily_isMultiple\":false,\"frm_daily_required\":false,\"frm_daily_option\":[{\"value\":\"Enter Option 1\",\"placeholder\":\"Enter Option 1\"},{\"value\":\"Enter Option 2\",\"placeholder\":\"Enter Option 2\"},{\"value\":\"Enter Option 3\",\"placeholder\":\"Enter Option 3\"},{\"value\":\"Enter Option 4\",\"placeholder\":\"Enter Option 4\"}],\"frm_daily_validateType\":{\"isValidate\":false,\"rule\":{\"minLength\":0,\"isAlphabetic\":false,\"isAlphanumeric\":false,\"isEmail\":false,\"isNumeric\":false,\"message\":\"{LABEL} selection is required!\"}},\"frm_daily_placeholder\":\"\",\"frm_daily_isChLimit\":false,\"frm_daily_chLimit\":{\"minLength\":2,\"maxLength\":50},\"frm_daily_timeFormat\":\"24-Hour\",\"frm_daily_dateFormat\":\"MMM DD, YYYY\",\"frm_daily_rows\":\"\",\"frm_daily_range\":\"\",\"frm_daily_shrink\":12,\"frm_daily_parentIdx\":0,\"frm_daily_childIdx\":0,\"frm_daily_selectecombo\":\"Text\",\"frm_daily_fileType\":[],\"frm_daily_filelimit\":1,\"frm_daily_hedingSize\":\"default\",\"frm_daily_hedingAlignment\":\"left\"},{\"frm_daily_id\":\"BTNb\",\"frm_daily_name\":\"LongText\",\"frm_daily_type\":\"textarea\",\"frm_daily_component\":\"LongText\",\"frm_daily_label\":\"Long Text\",\"frm_daily_isMultiple\":false,\"frm_daily_required\":false,\"frm_daily_option\":[{\"value\":\"Enter Option 1\",\"placeholder\":\"Enter Option 1\"},{\"value\":\"Enter Option 2\",\"placeholder\":\"Enter Option 2\"},{\"value\":\"Enter Option 3\",\"placeholder\":\"Enter Option 3\"},{\"value\":\"Enter Option 4\",\"placeholder\":\"Enter Option 4\"}],\"frm_daily_validateType\":{\"isValidate\":false,\"rule\":{\"minLength\":0,\"isAlphabetic\":false,\"isAlphanumeric\":false,\"isEmail\":false,\"isNumeric\":false,\"message\":\"{LABEL} selection is required!\"}},\"frm_daily_placeholder\":\"Enter Your Text Here\",\"frm_daily_isChLimit\":false,\"frm_daily_chLimit\":{\"minLength\":2,\"maxLength\":50},\"frm_daily_timeFormat\":\"24-Hour\",\"frm_daily_dateFormat\":\"MMM DD, YYYY\",\"frm_daily_rows\":\"2\",\"frm_daily_range\":\"600\",\"frm_daily_shrink\":12,\"frm_daily_parentIdx\":1,\"frm_daily_childIdx\":0,\"frm_daily_selectecombo\":\"Text\",\"frm_daily_fileType\":[],\"frm_daily_filelimit\":1,\"frm_daily_hedingSize\":\"default\",\"frm_daily_hedingAlignment\":\"left\"}]",
+  "patientId": "1",
+  "requestId": "2",
+  "hostUrl": "https://clinicportal.com",
+  "navigator": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+  "locationId": "CL001LC008"
+}
+
+	
+Response body
+Download
+{
+  "statusCode": 201,
+  "message": "Form submission created",
+  "data": {
+    "form_submission_id": "1",
+    "thankyouUrl": "https://clinic.com/thank-you"
+  }
+}
+
+
+ 'http://localhost:50001/api/forms/list-all-submission' \
+{
+  "page": 1,
+  "perPage": 10,
+  "sortKey": "submissionDate",
+  "sortValue": "DESC",
+  "search": "",
+  "formId": "1",
+  "submissionFilter": {
+    "submissionStartDate": "2026-02-01",
+    "submissionEndDate": "2026-03-08",
+    "tags": [],
+    "device": [],
+    "browser": [ ],
+    "forms": []
+  }
+}
+
+{
+  "page": 1,
+  "perPage": 10,
+  "sortKey": "submissionDate",
+  "sortValue": "DESC",
+  "search": "John Doe",
+  "formId": "form_12345",
+  "submissionFilter": {
+    "submissionStartDate": "2025-01-01",
+    "submissionEndDate": "2025-01-31",
+    "tags": [
+      "urgent",
+      "follow-up"
+    ],
+    "device": [
+      "mobile",
+      "computer"
+    ],
+    "browser": [
+      "chrome",
+      "safari"
+    ],
+    "forms": [
+      "form_123",
+      "form_456"
+    ]
+  }
+}
